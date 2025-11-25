@@ -1,26 +1,40 @@
-#include<iostream>
+#include <iostream>
+#include <cstdlib>
+#include "Loan.h"
 
 using namespace std;
 
-int main(){
-    double loan_amount,interest_rate,number_of_years,total_amount,monthly_amount;
+int main(int argc, char* argv[]) {
+    long double amount = 0;
+    long double rate = 0;
+    int years = 0;
 
-	cout<<"Enter the loan amount: ";
-	cin>>loan_amount;
-	cout<<endl;
-	cout<<"Enter the interest rate: ";
-	cin>>interest_rate;
-	cout<<endl;
-	cout<<"The number of years: ";
-	cin>>number_of_years;
-	cout<<endl;
+    for (int i = 1; i < argc; i++) {
+        string arg = argv[i];
 
-	total_amount=(number_of_years*loan_amount)+(number_of_years*loan_amount*(interest_rate/100.00));
-	monthly_amount=total_amount/(number_of_years*12);
+        if (arg == "-a" && i + 1 < argc)
+            amount = atof(argv[++i]);
+        else if (arg == "-i" && i + 1 < argc)
+            rate = atof(argv[++i]);
+        else if (arg == "-n" && i + 1 < argc)
+            years = atoi(argv[++i]);
+    }
 
-	cout<<"Total amount to be paid: "<<total_amount<<endl;
-	cout<<"Total interest: "<<total_amount-(number_of_years*loan_amount)<<endl;
-	cout<<"Monthly amount to be paid: "<<monthly_amount<<endl;
+    Loan loan(amount, rate, years);
 
-	return 0;
+    if (!loan.isValid()) {
+        cout << "Invalid loan inputs. Use:\n";
+        cout << "./calc -a <amount> -i <interest%> -n <years>\n";
+        return 1;
+    }
+
+    cout << "Loan Amount: " << amount << endl;
+    cout << "Interest Rate: " << rate << "%" << endl;
+    cout << "Years: " << years << endl;
+
+    cout << "\nMonthly Payment (EMI): " << loan.monthlyPayment() << endl;
+    cout << "Total Payment: " << loan.totalPayment() << endl;
+    cout << "Total Interest: " << loan.totalInterest() << endl;
+
+    return 0;
 }

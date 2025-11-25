@@ -1,8 +1,0 @@
-*.o
-calc
-*.exe
-build/
-*.log
-docs/
-.vscode/
-.idea/
