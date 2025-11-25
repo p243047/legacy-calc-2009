@@ -1,8 +1,8 @@
-*.[oa]
-*~
-*.mk
+*.o
+calc
+*.exe
 build/
-nbproject/
-.sconsign.dblite
-loanCalculator
-moc*.cc
+*.log
+docs/
+.vscode/
+.idea/
